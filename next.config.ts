@@ -5,6 +5,9 @@ const nextConfig: NextConfig = {
   experimental: {
     agentFeedback: true,
   },
+  images: {
+    unoptimized: process.env.NODE_ENV === 'development',
+  },
   cacheComponents: true,
   partialPrefetching: true,
   turbopack: {
