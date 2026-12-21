@@ -1,5 +1,6 @@
 import { ProjectData } from "@/app/page";
 import Image from "next/image"
+import VideoPlayer from "./VideoPlayer";
 
 type Props = {
     project?: ProjectData | null;
@@ -9,7 +10,8 @@ type Props = {
 export default function HomeProjectDisplay({ project, className }: Props) {
     return (
         <div className={`${className}`}>
-            <div className="w-full aspect-16/9 bg-(--accent)"></div>
+            {/* <div className="w-full aspect-16/9 bg-(--accent)"></div> */}
+            {project?.playbackId && <VideoPlayer playbackId={project.playbackId}></VideoPlayer>}
             <div className="separator my-6"></div>
             <div className="flex items-center justify-between mb-4">
                 <h2 className="font-departure text-5xl font-semibold">{project?.displayName}</h2>

@@ -22,7 +22,8 @@ export interface ProjectData {
   tag?: string;
   buttonIcon?: string;
   buttonIconComponent?: IconType;
-  category: ProjectCategory
+  category: ProjectCategory;
+  playbackId?: string;
 }
 
 const projects: ProjectData[] = [
@@ -32,6 +33,7 @@ const projects: ProjectData[] = [
     tag: 'Godot / Solo project',
     buttonIcon: 'MilkBottle',
     category: ProjectCategory.GAMEDEV,
+    playbackId: 'V76loa81SJWc5wZjnvbcHnJRXDioFPHQiiuWaf7GQeM',
   },
   {
     id: 'project-blackwall',
@@ -39,6 +41,7 @@ const projects: ProjectData[] = [
     tag: 'Godot / Solo project',
     buttonIcon: 'Circuit',
     category: ProjectCategory.GAMEDEV,
+    playbackId: 'a01umsA02As8NYW7RO00bJJkIkZhXIIEDrNLdUCjhyu8xE',
   },
   {
     id: 'manly-mines',
@@ -46,12 +49,14 @@ const projects: ProjectData[] = [
     tag: 'Godot / Solo project',
     buttonIcon: 'Pickaxe',
     category: ProjectCategory.GAMEDEV,
+    playbackId: 'PNbcymNUOknFFCQANxwehXOcILi01z5Tg8tOXYopOQFs',
   },
   {
     id: 'professional-experience',
     displayName: 'Professional experience',
     category: ProjectCategory.SOFTWARE,
     buttonIconComponent: IoBriefcaseSharp,
+    playbackId: 'vvJAuF00KUUs7QgiXAyokhZHaPsX7Ml01qUl6ROVxaXB00',
   },
   {
     id: 'web-projects',
