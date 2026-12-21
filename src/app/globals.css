@@ -4,6 +4,8 @@
   --background: #f3f2ed;
   --foreground: #1f201e;
   --accent: #526235;
+  --accent-light: #ccdac2;
+  --accent-lighter: #d2e6ca;
 }
 
 @layer base {
@@ -37,6 +39,25 @@ body {
 p {
   font-size: 18px;
   font-weight: 500;
+}
+
+.home-panel-button {
+  transition: transform 0.1s ease-in-out;
+  transform: translateX(0px);
+}
+
+.home-panel-button.selected {
+  background: var(--accent-light);
+}
+
+.home-panel-button:hover {
+  cursor: pointer;
+}
+
+.home-panel-button:not(.selected):hover {
+  /* background: var(--accent-lighter); */
+  text-decoration: underline;
+  transform: translateX(1px);
 }
 
 .font-departure {
