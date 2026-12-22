@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono, IBM_Plex_Mono, Roboto_Mono, Inter, Jersey_25 } from "next/font/google";
+import { Geist, Geist_Mono, IBM_Plex_Mono, Inter, Jersey_25 } from "next/font/google";
 import localFont from 'next/font/local';
+import { AppProvider } from "@/context/AppContext";
+
 import "./globals.css";
 
 const geistSans = Geist({
@@ -18,10 +20,6 @@ const ibmMono = IBM_Plex_Mono({
   variable: "--font-ibm-mono",
   subsets: ["latin"],
 });
-
-const robotoMono = Roboto_Mono({
-  variable: "--font-roboto-mono"
-})
 
 const interSans = Inter({
   variable: "--font-inter"
@@ -48,7 +46,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`${departureFont.variable} ${interSans.variable} ${ibmMono.variable} ${jerseyFont.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full flex flex-col max-sm:px-4 sm:px-8 ">
+        <AppProvider>
+          {children}
+        </AppProvider>
+      </body>
     </html>
   );
 }

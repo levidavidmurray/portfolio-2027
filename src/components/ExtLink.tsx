@@ -1,19 +1,23 @@
 import Image from "next/image"
-import { CSSProperties } from "react"
+import { CSSProperties, HTMLAttributeAnchorTarget } from "react"
 
 type Props = {
+    href: string;
+    target?: HTMLAttributeAnchorTarget,
     children?: React.ReactNode,
     icon?: string
     iconStyle?: CSSProperties
 }
 
 export default function ExtLink({
+    href,
+    target = "_self",
     children,
     icon = "ArrowTopRight",
     iconStyle = {}
 }: Props) {
     return (
-        <a href="#" className="flex items-center hover:underline">
+        <a href={href} target={target} className="flex items-center hover:underline">
             <Image
               src={`/images/${icon}.svg`}
               width={16}

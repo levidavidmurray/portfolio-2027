@@ -1,22 +1,27 @@
-import { ProjectData } from "@/app/page";
 import Image from "next/image";
+import Link from "next/link";
 import { IconType } from "react-icons";
 
 type Props = {
     children: React.ReactNode;
-    onPress?: () => void;
+    className?: string;
+    href: string;
     icon?: string;
     iconComponent?: IconType;
-    className?: string;
     selected?: boolean;
 }
 
 export default function HomePanelButton(props: Props) {
-    const { onPress, className, icon, iconComponent: Icon, children, selected } = props;
+    const { href, icon, iconComponent: Icon, children, selected } = props;
     const size = '24px';
 
     return (
-        <button onClick={onPress} className={`text-left py-1 pl-3 flex home-panel-button ${className}`}>
+        <Link
+          href={href}
+          scroll={false}
+          aria-current={selected ? "page" : undefined}
+          className={`text-left py-1 pl-3 flex home-panel-button ${selected ? "selected" : ""}`}
+        >
             {icon && 
                 <Image
                     src={`/images/${icon}.svg`}
@@ -30,17 +35,17 @@ export default function HomePanelButton(props: Props) {
             <div className="flex items-center">
                 {Icon && <Icon className="" size={24} />}
             </div>
-            <span className="pl-4 text-lg">{children}</span>
+            <span className="pl-4">{children}</span>
             {selected &&
                 <Image
                     src={`/images/ArrowTopRight.svg`}
                     width={16}
                     height={16}
-                    className="shrink-0 relative top-[7] ml-auto mr-6"
+                    className="shrink-0 relative top-[7] ml-auto mr-6 max-xl:hidden"
                     style={{ width: '14px', height: '14px', transform: 'rotate(45deg)' }}
                     alt=""
                 />
             }
-        </button>
+        </Link>
     );
 }

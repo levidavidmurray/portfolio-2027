@@ -3,6 +3,7 @@
 :root {
   --background: #f3f2ed;
   --foreground: #1f201e;
+  --foreground2: #323531;
   --accent: #526235;
   --accent-light: #ccdac2;
   --accent-lighter: #d2e6ca;
@@ -37,8 +38,18 @@ body {
 }
 
 p {
-  font-size: 18px;
   font-weight: 500;
+  font-family: var(--font-sans);
+}
+
+@media (width >= 80rem) {
+  /* p {
+    font-size: 18px;
+  } */
+}
+
+article p {
+  @apply my-4 text-base;
 }
 
 .home-panel-button {
@@ -70,8 +81,8 @@ p {
 
 .header-cursor {
   background-color: var(--accent);
-  width: 16px;
-  height: 24px;
+  width: 10px;
+  height: 10px;
   align-self: flex-end;
   margin-bottom: 5px;
   margin-left: 8px;
