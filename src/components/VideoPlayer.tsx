@@ -76,7 +76,7 @@ function VideoPlayerInner(props: Props) {
     useEffect(() => {
         const video = videoRef.current;
         if (video && watchMode) {
-            video.requestFullscreen();
+            containerRef.current?.requestFullscreen();
         }
     }, [watchMode])
 
