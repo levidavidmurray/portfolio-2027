@@ -9,7 +9,7 @@ export default function HomePage() {
             <ProjectHeader title="ABOUT ME"></ProjectHeader>
 
             <p>
-                ME ME ME ME
+                HOME PAGE ABOUT ME ME ME ME
             </p>
         </article>
     )

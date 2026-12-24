@@ -93,3 +93,64 @@ article p {
   background-color: var(--foreground);
   height: 2px;
 }
+
+.timeline-item {
+    --timeline-offset: -32px;
+    --timeline-width: 1px;
+}
+
+/* Draw the vertical line */
+.timeline-header::before,
+.timeline-body::before {
+    content: "";
+    position: absolute;
+    left: var(--timeline-offset);
+    transform: translateX(-50%);
+    top: 0;
+    bottom: 0;
+    width: var(--timeline-width);
+    background-color: var(--accent);
+}
+
+/* Start at the first node's center */
+.timeline-item:first-child .timeline-header::before {
+    top: 50%;
+}
+
+/* End at the last node's center */
+.timeline-item:last-child .timeline-header::before {
+    bottom: 50%;
+}
+
+/* Don't draw below the last node */
+.timeline-item:last-child .timeline-body::before {
+    display: none;
+}
+
+/* Spacing between entries */
+.timeline-item:not(:last-child) .timeline-body {
+    @apply pb-4;
+}
+
+/* Hide final separator */
+.timeline-item:last-child hr {
+    display: none;
+}
+
+.timeline-node {
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  border: 2px solid var(--accent);
+  background-color: var(--background);
+  top: 50%;
+  left: var(--timeline-offset);
+  transform: translate(-50%, -50%);
+  z-index: 1;
+}
+
+.timeline-node::after {
+  content: "";
+  @apply absolute inset-0 m-auto size-2;
+  background-color: var(--accent);
+}

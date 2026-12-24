@@ -26,7 +26,7 @@ export default function VideoPlayer(props: Props) {
 function VideoPlayerInner(props: Props) {
     const {playbackId, className = '', poster} = props
 
-    const { muted: globallyMuted, setMuted, mutedSource, setMutedSource } = useAppContext();
+    const { muted: globallyMuted, setMuted } = useAppContext();
 
     const searchParams = useSearchParams();
     const watchMode = searchParams.get("watch") === "1";
@@ -176,6 +176,14 @@ function VideoPlayerInner(props: Props) {
                     </button>
                 </div>
             )}
+
+            <div className="absolute w-full h-full top-0 left-0 flex justify-center items-center pointer-events-none">
+                {!playing && (
+                    <div className="text-white bg-(--foreground2) flex justify-center items-center p-4 rounded-full">
+                        <FaPlay size={32} className="drop-shadow-xl relative left-[3]" />
+                    </div>
+                )}
+            </div>
 
             {/* Controls */}
             {!muted && (

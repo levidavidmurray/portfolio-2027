@@ -44,7 +44,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${departureFont.variable} ${interSans.variable} ${ibmMono.variable} ${jerseyFont.variable} h-full antialiased`}
+      className={`${departureFont.variable} ${interSans.variable} ${ibmMono.variable} ${jerseyFont.variable} h-full antialiased scroll-smooth`}
+      data-scroll-behavior="smooth"
     >
       <body className="min-h-full flex flex-col max-sm:px-4 sm:px-8 ">
         <AppProvider>

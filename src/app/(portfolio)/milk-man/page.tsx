@@ -16,12 +16,12 @@ export default function MilkManPage() {
             </p>
 
             <section>
-                <h3>Designing the milking mechanic</h3>
+                {/* <h3>Designing the milking mechanic</h3> */}
                 {/* Screenshots, development notes, etc. */}
             </section>
 
             <section>
-                <h3>Bottle station interactions</h3>
+                {/* <h3>Bottle station interactions</h3> */}
             </section>
         </article>
     )
